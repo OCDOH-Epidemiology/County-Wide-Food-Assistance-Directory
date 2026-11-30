@@ -2,10 +2,10 @@
 """Update directory.json's `sites` list from the "All Locations" tab of
 Food Assistance Locations.xlsx.
 
-Workflow:
-  1. Edit "All Locations" in Food Assistance Locations.xlsx and save.
-  2. python3 import_locations.py
-  3. python3 generate.py   (rebuilds index.html + benefits.html)
+Workflow, from the project root:
+  1. Edit "All Locations" in source/Food Assistance Locations.xlsx and save.
+  2. python3 source/import_locations.py
+  3. python3 source/generate.py   (rebuilds index.html + benefits.html)
 
 Only `sites` is touched; `meta` and `programs` in directory.json are left as-is.
 Existing rows are matched back to directory.json by the "ID (do not edit)"
@@ -21,9 +21,9 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-BUILD = Path(__file__).parent
-XLSX_PATH = BUILD / "Food Assistance Locations.xlsx"
-DIRECTORY_PATH = BUILD / "directory.json"
+SRC = Path(__file__).parent
+XLSX_PATH = SRC / "Food Assistance Locations.xlsx"
+DIRECTORY_PATH = SRC / "directory.json"
 SHEET_NAME = "All Locations"
 
 CAT_LABELS = {
@@ -229,7 +229,7 @@ def main():
         f"({len(new_rows)} added, {len(deleted_ids)} removed, "
         f"{len(updated_sites) - len(new_rows)} kept/edited)."
     )
-    print("Now run: python3 generate.py")
+    print("Now run: python3 source/generate.py")
 
 
 if __name__ == "__main__":

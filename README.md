@@ -2,39 +2,41 @@
 
 Interactive directory of food pantries, soup kitchens, SNAP, WIC, senior meals, school programs, and farmers markets across Orange County, NY.
 
-## Files
+## What goes where
 
-- `index.html` — published directory app (pantries, meals, map)
-- `benefits.html` — SNAP, WIC, senior meals, Summer EBT, and school programs
-- `page.template.html` + `benefits.template.html` + `generate.py` — rebuild published HTML from `directory.json`
-- `directory.json`, `sites.json`, `programs.json`, `program_locations.json` — data
-- `Food Assistance Locations.xlsx` + `import_locations.py` — spreadsheet workflow for editing locations (see below)
-- Source PDF of the June 2026 town directory
+The project root is the website. These files are what visitors open:
 
-## Rebuild
+- `index.html` — directory. Generated. Do not edit.
+- `benefits.html` — benefits and programs. Generated. Do not edit.
+- `sw.js` — offline cache. Edit this when the cached file list changes, and bump the cache name.
+- `logo_county_seal.png`
+- `thanksgiving.html` — redirect to the archived Thanksgiving page
+- `archive/` — past seasonal pages, kept off the homepage
 
-```bash
-python3 generate.py
-```
+Edit files in `source/`, then rebuild:
 
-This writes both `index.html` and `benefits.html`.
+- `source/page.template.html` and `source/benefits.template.html` — layout and copy, including the translated “updated” lines
+- `source/directory.json` — the data both pages are built from, including `meta.updated`
+- `source/Food Assistance Locations.xlsx` — location edits. Use the All Locations tab only.
+- `source/town-directory-june-2026.pdf` — the June 2026 town directory this site started from
+- `source/reference/` — older splits of the data (`sites.json`, `programs.json`, `program_locations.json`). The site does not read these.
 
-## Updating locations from the spreadsheet
+## Update the directory
 
-`Food Assistance Locations.xlsx` holds every row in `directory.json`'s `sites`
-list, split into tabs by program type (Pantry, Senior, Soup Kitchen, SNAP,
-Market, WIC, Mini-Pantry, Hot Meals, School) plus an "All Locations" master
-tab. **Edit only the "All Locations" tab** — the program-type tabs are
-generated reference views and are not read back in. See the "Read Me" tab in
-the workbook for column details.
+1. Edit only the All Locations tab in `source/Food Assistance Locations.xlsx` and save. Leave “ID (do not edit)” blank on a new row. Delete a row to remove a location.
+2. From the project root:
 
 ```bash
-python3 import_locations.py   # All Locations tab -> directory.json (sites only)
-python3 generate.py           # directory.json -> index.html + benefits.html
+python3 source/import_locations.py
+python3 source/generate.py
 ```
 
-`import_locations.py` matches rows back to `directory.json` by the "ID (do
-not edit)" column, so re-running it after small edits produces a small diff.
-Leave the ID blank on a new row to add a location; delete a row to remove
-one. This is a rebuild-and-republish workflow, not a live runtime fetch —
-the spreadsheet itself doesn't drive the published site.
+`import_locations.py` updates only the `sites` list in `directory.json`. Change `meta` and `programs` in `directory.json` directly. When the content changes, set `meta.updated` and the same date in both templates, then run `generate.py`.
+
+## Archive a seasonal page
+
+Move the page into `archive/`, point its home links at `../index.html` and the seal at `../logo_county_seal.png`, and leave a short redirect at the old address. Do not add it to the homepage or to the precache list in `sw.js`.
+
+## Leave out of the folder
+
+Excel lock files (`~$*`), downloaded tool archives (`*.tgz`), and macOS `._*` files.

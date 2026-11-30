@@ -1,0 +1,16 @@
+---
+description: Where project files live and which ones are safe to edit
+alwaysApply: true
+---
+
+# Files
+
+The project root is the published website. Do not hand-edit `index.html` or `benefits.html`. Edit `source/page.template.html`, `source/benefits.template.html`, and `source/directory.json`, then run `python3 source/generate.py` from the project root.
+
+Location changes go in the All Locations tab of `source/Food Assistance Locations.xlsx`, then `python3 source/import_locations.py` and `python3 source/generate.py`. Do not edit `source/reference/`.
+
+When directory content changes, set `meta.updated` in `source/directory.json` and the same date in both templates before generating.
+
+Seasonal pages live in `archive/` with a redirect left at the old URL. Do not link them from the homepage or add them to the `sw.js` precache list. Bump the `sw.js` cache name when a cached file changes.
+
+Do not add Excel lock files, `*.tgz` downloads, or `._*` files.

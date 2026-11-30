@@ -20,7 +20,7 @@ The Orange County Food Assistance Directory demonstrates **strong baseline acces
 
 | Severity | WCAG Criterion | File/Location | Issue | Status |
 |----------|---------------|---------------|-------|--------|
-| **Serious** | 2.4.1 Bypass Blocks | `page.template.html` line 796 | Skip link targeted `#directory` (toolbar) instead of main content | ✅ Fixed |
+| **Serious** | 2.4.1 Bypass Blocks | `source/page.template.html` line 796 | Skip link targeted `#directory` (toolbar) instead of main content | ✅ Fixed |
 | **Serious** | 1.4.3 Contrast (Minimum) | CSS `:root` | Muted text color `#5a6b62` had ~4.0:1 contrast on `#f3f6f2` background (below 4.5:1 threshold) | ✅ Fixed |
 | **Moderate** | 4.1.2 Name, Role, Value | `addMapFullscreenControl()` | Map fullscreen control used `<a role="button">` instead of semantic `<button>` | ✅ Fixed |
 | **Minor** | 1.3.1 Info and Relationships | `lang-select` element | Redundant `aria-label` when visible `<label>` already present | ✅ Fixed |
@@ -158,7 +158,7 @@ The site includes a language selector with **8 languages**:
 **Status:** Language support is implemented via client-side i18n with translations for UI strings. This addresses Title VI/LEP requirements for meaningful access. Content data (location names, addresses, notes) appears to be primarily in English in the source JSON.
 
 **Recommendation:** For full language equity, consider:
-1. Adding Spanish translations for location-specific notes/descriptions in `directory.json`
+1. Adding Spanish translations for location-specific notes/descriptions in `source/directory.json`
 2. Providing translated PDF/print materials
 3. Including language access statement in footer
 
@@ -167,7 +167,7 @@ The site includes a language selector with **8 languages**:
 ## Technical Notes
 
 - **Service Worker:** The `sw.js` caches pages for offline use. This supports accessibility by ensuring users can access information regardless of connectivity.
-- **Data Source:** `directory.json` is out of scope but should maintain consistent formatting for screen reader pronunciation.
+- **Data Source:** `source/directory.json` is out of scope but should maintain consistent formatting for screen reader pronunciation.
 - **Print Styles:** Print media query properly hides interactive elements while preserving content.
 
 ---

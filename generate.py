@@ -3,13 +3,14 @@
 import json
 from pathlib import Path
 
-BUILD = Path(__file__).parent
-DIRECTORY = json.loads((BUILD / "directory.json").read_text(encoding="utf-8"))
+SRC = Path(__file__).parent
+ROOT = SRC.parent
+DIRECTORY = json.loads((SRC / "directory.json").read_text(encoding="utf-8"))
 DATA_JSON = json.dumps(DIRECTORY, separators=(",", ":"), ensure_ascii=False)
 
 OUTS = [
-    (BUILD / "page.template.html", BUILD / "index.html"),
-    (BUILD / "benefits.template.html", BUILD / "benefits.html"),
+    (SRC / "page.template.html", ROOT / "index.html"),
+    (SRC / "benefits.template.html", ROOT / "benefits.html"),
 ]
 
 for template_path, out_path in OUTS:

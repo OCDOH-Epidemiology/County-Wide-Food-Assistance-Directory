@@ -426,6 +426,65 @@ if (qs) {
     a.href = a.getAttribute("href").split("?")[0] + qs;
   });
 }
+
+function trackEvent(event, properties) {
+  try {
+    if (window.posthog && typeof window.posthog.capture === "function") {
+      window.posthog.capture(event, properties);
+    }
+  } catch (err) {}
+  try {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", event, properties || {});
+    }
+  } catch (err) {}
+}
+
+function slugify(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "unknown";
+}
+
+function thanksgivingLocationFrom(el) {
+  const card = el.closest(".loc-card");
+  const section = el.closest(".category");
+  const nameEl = card ? card.querySelector("h3") : (section && section.querySelector("h2"));
+  const townEl = card ? card.querySelector(".town") : null;
+  const name = (nameEl && nameEl.textContent.trim()) || "";
+  const town = (townEl && townEl.textContent.trim()) || "";
+  const sectionId = (section && section.id) || "thanksgiving";
+  return {
+    id: sectionId + (name ? "-" + slugify(name) : ""),
+    name: name,
+    town: town,
+  };
+}
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  if (!a) return;
+  const href = a.getAttribute("href") || "";
+  let action = null;
+  if (href.indexOf("tel:") === 0) action = "call";
+  else if (a.classList.contains("dir") || /maps\.google|google\.com\/maps/i.test(href)) action = "directions";
+  else if (a.classList.contains("more-info") || (a.target === "_blank" && /^https?:/i.test(href) && !/maps\.google|google\.com\/maps/i.test(href) && href.indexOf("mailto:") !== 0)) {
+    if (a.closest(".loc-card,.category")) action = "website";
+  }
+  if (!action) return;
+  // Skip global footer 211 / mailto unless tied to a location section contact.
+  if (!a.closest(".loc-card,.category,.contacts")) return;
+  if (a.closest("footer") && !a.closest(".category")) return;
+  const loc = thanksgivingLocationFrom(a);
+  trackEvent("location_action", {
+    location_id: loc.id,
+    location_name: loc.name,
+    location_town: loc.town,
+    action: action,
+    source: "thanksgiving",
+  });
+});
 </script>
 </body>
 </html>

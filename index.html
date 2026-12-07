@@ -25,6 +25,11 @@
     autocapture: true,
     capture_pageview: true,
     person_profiles: "identified_only",
+    capture_exceptions: {
+      capture_unhandled_errors: true,
+      capture_unhandled_rejections: true,
+      capture_console_errors: false
+    },
     session_recording: {
       maskAllInputs: true,
       maskCapturedNetworkRequestFn: (req) => {
@@ -4511,6 +4516,14 @@ function trackEvent(event, properties) {
   } catch (err) {}
 }
 
+function captureException(err, properties) {
+  try {
+    if (window.posthog && typeof window.posthog.captureException === "function") {
+      window.posthog.captureException(err, properties);
+    }
+  } catch (_) {}
+}
+
 function trackLocationClick(item, source) {
   if (!item || !source) return;
   trackEvent("location_click", locationProps(item, { source: source }));
@@ -4664,6 +4677,7 @@ async function searchNearAddress(query) {
   } catch (e) {
     status.textContent = t("searchFailedLoc");
     status.classList.add("is-error");
+    captureException(e, { feature: "search_near" });
   } finally {
     btn.disabled = false;
   }
@@ -4880,7 +4894,14 @@ function wireFilters() {
         if (!document.getElementById("radius").value) document.getElementById("radius").value = "10";
         render();
       },
-      () => { btn.textContent = t("nearMe"); alert(t("geoFail")); },
+      (err) => {
+        btn.textContent = t("nearMe");
+        alert(t("geoFail"));
+        captureException(new Error("geolocation_failed"), {
+          feature: "geolocation",
+          code: err && err.code,
+        });
+      },
       { enableHighAccuracy: true, timeout: 10000 }
     );
   });
@@ -4923,7 +4944,9 @@ updateOnline();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").catch((err) => {
+      captureException(err, { feature: "service_worker" });
+    });
   });
 }
 

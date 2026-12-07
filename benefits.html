@@ -25,6 +25,11 @@
     autocapture: true,
     capture_pageview: true,
     person_profiles: "identified_only",
+    capture_exceptions: {
+      capture_unhandled_errors: true,
+      capture_unhandled_rejections: true,
+      capture_console_errors: false
+    },
     session_recording: {
       maskAllInputs: true,
       maskCapturedNetworkRequestFn: (req) => {
@@ -3787,7 +3792,13 @@ document.getElementById("school-district").addEventListener("change", renderScho
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").catch((err) => {
+      try {
+        if (window.posthog && typeof window.posthog.captureException === "function") {
+          window.posthog.captureException(err, { feature: "service_worker" });
+        }
+      } catch (_) {}
+    });
   });
 }
 

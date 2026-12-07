@@ -12,7 +12,7 @@
 
   gtag('config', 'G-3NSNSP7D0Z');
 </script>
-<!-- PostHog (cookieless, no session recording) -->
+<!-- PostHog (cookieless with session replay; inputs masked) -->
 <script>
 (function () {
   var host = location.hostname;
@@ -22,10 +22,20 @@
     api_host: "https://us.i.posthog.com",
     defaults: "2026-08-30",
     persistence: "memory",
-    disable_session_recording: true,
     autocapture: true,
     capture_pageview: true,
-    person_profiles: "identified_only"
+    person_profiles: "identified_only",
+    session_recording: {
+      maskAllInputs: true,
+      maskCapturedNetworkRequestFn: (req) => {
+        try {
+          const u = new URL(req.name);
+          u.search = '';
+          req.name = u.toString();
+        } catch (e) {}
+        return req;
+      }
+    }
   });
   posthog.register({ site: "food-assistance-directory" });
 })();

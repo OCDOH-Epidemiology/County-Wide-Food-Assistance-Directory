@@ -4,6 +4,17 @@ This site sends cookieless analytics to **PostHog** (`persistence: memory`) and 
 
 Global PostHog property: `site = food-assistance-directory`.
 
+## Session replay
+
+PostHog session replay is enabled on the live site (still cookieless via `persistence: memory`). Recordings capture page navigation, clicks, scrolls, and DOM changes for troubleshooting and UX review.
+
+**Masked / redacted**
+
+- All form input values (`session_recording.maskAllInputs: true`)
+- Query strings on captured network URLs (`maskCapturedNetworkRequestFn`), so Nominatim “Search near” requests do not retain the user’s address in replay network data
+
+View recordings: [PostHog Session replay](https://us.posthog.com/project/762352/replay).
+
 ## Existing events
 
 | Event | When | Properties |

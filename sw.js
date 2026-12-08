@@ -1,5 +1,5 @@
 /* Orange County Food Assistance — offline cache */
-const CACHE = "oc-food-v34";
+const CACHE = "oc-food-v35";
 const PRECACHE = [
   "./",
   "./index.html",

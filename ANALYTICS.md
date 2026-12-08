@@ -15,6 +15,12 @@ PostHog session replay is enabled on the live site (still cookieless via `persis
 
 View recordings: [PostHog Session replay](https://us.posthog.com/project/762352/replay).
 
+## Error tracking
+
+Exception autocapture is enabled via `capture_exceptions` (unhandled errors and promise rejections; `console.error` is not captured). Manual `posthog.captureException` is also called for swallowed failures in Search near (Nominatim), geolocation, and service worker registration — without addresses or other user input in properties.
+
+View issues: [PostHog Error tracking](https://us.posthog.com/project/762352/error-tracking).
+
 ## Existing events
 
 | Event | When | Properties |

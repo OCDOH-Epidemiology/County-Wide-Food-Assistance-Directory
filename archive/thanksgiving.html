@@ -24,6 +24,11 @@
     autocapture: true,
     capture_pageview: true,
     person_profiles: "identified_only",
+    capture_exceptions: {
+      capture_unhandled_errors: true,
+      capture_unhandled_rejections: true,
+      capture_console_errors: false
+    },
     session_recording: {
       maskAllInputs: true,
       maskCapturedNetworkRequestFn: (req) => {

@@ -7,7 +7,7 @@ alwaysApply: true
 
 The project root is the published website. Do not hand-edit `index.html` or `benefits.html`. Edit `source/page.template.html`, `source/benefits.template.html`, and `source/directory.json`, then run `python3 source/generate.py` from the project root.
 
-Location changes go in the All Locations tab of `source/Food Assistance Locations.xlsx`, then `python3 source/import_locations.py` and `python3 source/generate.py`. Do not edit `source/reference/`.
+Location changes go in the All Locations tab of `source/Food Assistance Locations.xlsx`, then `python3 source/import_locations.py` and `python3 source/generate.py`. Pop-up events go on the Pop-ups tab of that workbook, with flyer files in `flyers/`, then `python3 source/import_popups.py` and `python3 source/generate.py`. The pop-up script does not copy location rows. The site drops an event after its Ends time. Do not edit `source/reference/`. Do not hand-edit `popups.html`, `popups.json`, or `source/popups.json`.
 
 When directory content changes, set `meta.updated` in `source/directory.json` and the same date in both templates before generating.
 

@@ -111,10 +111,37 @@ html:not([lang="en"]) .brand { white-space: normal; }
 .btn:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
 .btn-primary { background: var(--gold); color: #1a1808; }
 .btn-ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(6px); }
+.btn[hidden] { display: none; }
 .meta-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.15rem; }
 .pill { font-size: .82rem; font-weight: 600; padding: .35rem .75rem; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); }
 .banner { background: #fff8e6; border-bottom: 1px solid #e6d59a; color: #5c4810; padding: .85rem 0; font-size: .95rem; }
 .banner strong { color: #3f320c; }
+.popup-callout {
+  display: block; padding: 1rem 0 .85rem; text-decoration: none; background: transparent;
+}
+.popup-callout[hidden] { display: none; }
+.popup-callout span {
+  display: flex; align-items: center; justify-content: center; gap: .65rem;
+  width: min(980px, calc(100% - 2rem)); margin-inline: auto;
+  background: var(--forest); color: #fff8e6; font-weight: 700; font-size: 1.05rem;
+  border: 2px solid var(--gold); border-radius: 12px; padding: .8rem 1.15rem;
+  box-shadow: 0 8px 18px rgba(20, 61, 46, .14);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.popup-callout span::before {
+  content: ""; width: .55rem; height: .55rem; border-radius: 999px;
+  background: var(--gold); flex: none;
+  transition: transform .18s ease;
+}
+.popup-callout:hover span,
+.popup-callout:focus-visible span {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 24px rgba(20, 61, 46, .22);
+}
+.popup-callout:hover span::before,
+.popup-callout:focus-visible span::before { transform: scale(1.45); }
+.popup-callout:focus-visible span { outline: 3px solid var(--gold); outline-offset: 3px; }
 .toolbar { position: sticky; top: 0; z-index: 40; background: rgba(243,246,242,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding: .85rem 0; }
 .toolbar-row { display: grid; gap: .75rem; grid-template-columns: 1fr; }
 .toolbar-sheet-bar { display: none; }
@@ -743,6 +770,10 @@ footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(-
 footer a { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .popup-callout:hover span,
+  .popup-callout:focus-visible span,
+  .popup-callout:hover span::before,
+  .popup-callout:focus-visible span::before { transform: none; }
 }
 @media (max-width: 700px) {
   /* Size the hero to its content instead of a fixed 68vh floor, so the directory
@@ -838,7 +869,7 @@ body.map-fullscreen .feedback-fab {
   }
 }
 @media print {
-  body::before, .hero, .banner, .toolbar, .toolbar-peek, .toolbar-backdrop, .hero-top, .view-toggle, .chip-row,
+  body::before, .hero, .banner, .popup-callout, .toolbar, .toolbar-peek, .toolbar-backdrop, .hero-top, .view-toggle, .chip-row,
   .action-row, #map-panel, #detail, footer, .skip-link, .offline-banner, .toast, .fav-btn, .feedback-fab { display: none !important; }
   body { background: #fff; color: #000; }
   .main { padding: 0; }
@@ -895,6 +926,7 @@ body.map-fullscreen .feedback-fab {
   </div>
 </header>
 
+<a class="popup-callout" id="popups-link" href="popups.html" hidden><span data-i18n="popups">Pop Up Food Events</span></a>
 <div class="banner" role="note">
   <div class="wrap"><strong data-i18n="callAheadStrong">Please call ahead.</strong> <span data-i18n="callAhead">Hours and availability change. Confirm before you go, and bring bags when visiting pantries.</span></div>
 </div>
@@ -1135,6 +1167,7 @@ const I18N = {
     "lead": "Find pantries, meals, benefits, and markets near you — filter by town, day, and program type.",
     "browse": "Browse Directory",
     "benefits": "Benefits & Programs",
+    "popups": "Pop Up Food Events",
     "updated": "Updated 11.30.26",
     "listMap": "List + Map",
     "lowBw": "Low data",
@@ -1280,6 +1313,7 @@ const I18N = {
     "lead": "Encuentre despensas, comidas, beneficios y mercados cerca de usted — filtre por pueblo, día y tipo de programa.",
     "browse": "Ver directorio",
     "benefits": "Beneficios y programas",
+    "popups": "Eventos de comida emergentes",
     "updated": "Actualizado el 30 de noviembre de 2026",
     "listMap": "Lista + Mapa",
     "lowBw": "Pocos datos",
@@ -1425,6 +1459,7 @@ const I18N = {
     "lead": "געפֿינט עסן פּאַנטריס, מאָלצייַטן, בענעפֿיטן און מאַרקן נאָענט צו אײַך.",
     "browse": "זעט דעם וועגווייַזער",
     "benefits": "בענעפֿיטן און פּראָגראַמען",
+    "popups": "צײַטווײַליקע עסן־געשעענישן",
     "updated": "דערהײַנט 30 נאָוועמבער 2026",
     "listMap": "ליסטע + מאַפּע",
     "lowBw": "ווייניק דאַטן",
@@ -1570,6 +1605,7 @@ const I18N = {
     "lead": "查找附近的食品分发点、餐食、福利项目和市场 — 可按城镇、日期和类型筛选。",
     "browse": "浏览目录",
     "benefits": "福利与项目",
+    "popups": "临时食品活动",
     "updated": "更新于 2026年11月30日",
     "listMap": "列表 + 地图",
     "lowBw": "省流量",
@@ -1715,6 +1751,7 @@ const I18N = {
     "lead": "Jwenn depo manje, repa, benefis ak mache tou pre ou — filtre pa vil, jou, ak kalite pwogram.",
     "browse": "Gade anyè a",
     "benefits": "Benefis ak pwogram",
+    "popups": "Evènman manje pop-up",
     "updated": "Mizajou 30 novanm 2026",
     "listMap": "Lis + Kat",
     "lowBw": "Ti done",
@@ -1860,6 +1897,7 @@ const I18N = {
     "lead": "ابحث عن بنوك الطعام والوجبات والمزايا والأسواق بالقرب منك — صفِّ حسب البلدة واليوم ونوع البرنامج.",
     "browse": "تصفح الدليل",
     "benefits": "المزايا والبرامج",
+    "popups": "فعاليات الطعام المؤقتة",
     "updated": "محدَّث 30 نوفمبر 2026",
     "listMap": "قائمة + خريطة",
     "lowBw": "بيانات منخفضة",
@@ -2005,6 +2043,7 @@ const I18N = {
     "lead": "מצאו מזווה מזון, ארוחות, הטבות ושווקים לידכם — סננו לפי יישוב, יום וסוג תוכנית.",
     "browse": "עיון במדריך",
     "benefits": "הטבות ותוכניות",
+    "popups": "אירועי מזון זמניים",
     "updated": "עודכן 30 בנובמבר 2026",
     "listMap": "רשימה + מפה",
     "lowBw": "חיסכון בנתונים",
@@ -2150,6 +2189,7 @@ const I18N = {
     "lead": "Найдите продовольственные пункты, питание, пособия и рынки рядом — фильтруйте по городу, дню и типу программы.",
     "browse": "Открыть справочник",
     "benefits": "Пособия и программы",
+    "popups": "Выездные раздачи еды",
     "updated": "Обновлено: 30 ноября 2026",
     "listMap": "Список + карта",
     "lowBw": "Экономия трафика",
@@ -4507,6 +4547,8 @@ function syncCrossLinks() {
   const q = prefsQuery();
   const benefits = document.getElementById("benefits-link");
   if (benefits) benefits.href = `benefits.html${q}`;
+  const popups = document.getElementById("popups-link");
+  if (popups) popups.href = `popups.html${q}`;
 }
 
 function syncUrl() {
@@ -4898,6 +4940,27 @@ wireMobileToolbar();
 wireFeedbackFab();
 applyI18n();
 render();
+</script>
+<script>
+(function () {
+  var link = document.getElementById("popups-link");
+  if (!link) return;
+  var timer = 0;
+  function apply(events) {
+    var now = Date.now();
+    var next = Infinity;
+    (events || []).forEach(function (event) {
+      var ends = Date.parse(event.ends);
+      if (ends > now && ends < next) next = ends;
+    });
+    link.hidden = !(next < Infinity);
+    if (timer) clearTimeout(timer);
+    if (next < Infinity) timer = setTimeout(function () { apply(events); }, Math.min(next - Date.now(), 2147483647) + 250);
+  }
+  fetch("popups.json").then(function (res) {
+    return res.ok ? res.json() : [];
+  }).then(apply).catch(function () { link.hidden = true; });
+})();
 </script>
 </body>
 </html>

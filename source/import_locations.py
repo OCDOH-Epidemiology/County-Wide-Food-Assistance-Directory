@@ -8,7 +8,8 @@ Workflow, from the project root:
   3. python3 source/generate.py   (rebuilds index.html + benefits.html)
 
 Only `sites` is touched; `meta` and `programs` in directory.json are left as-is.
-Existing rows are matched back to directory.json by the "ID (do not edit)"
+Pop-ups are a separate sheet and a separate script: source/import_popups.py.
+Existing location rows are matched back to directory.json by the "ID (do not edit)"
 column, so re-running this repeatedly produces a minimal diff. A row with a
 blank ID is treated as a new location and gets an ID generated from its name.
 A site whose ID is in directory.json but no longer present in the sheet is

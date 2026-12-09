@@ -1,5 +1,5 @@
 /* Orange County Food Assistance — offline cache */
-const CACHE = "oc-food-v33";
+const CACHE = "oc-food-v38";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -23,9 +23,24 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function networkFirst(req) {
+  return fetch(req).then((res) => {
+    if (res && res.ok) {
+      const copy = res.clone();
+      caches.open(CACHE).then((cache) => cache.put(req, copy));
+    }
+    return res;
+  }).catch(() => caches.match(req));
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
+  const path = new URL(req.url).pathname;
+  if (req.url.startsWith(self.location.origin) && (path.endsWith("/popups.html") || path.endsWith("/popups.json") || path.includes("/flyers/"))) {
+    event.respondWith(networkFirst(req));
+    return;
+  }
   event.respondWith(
     caches.match(req).then((cached) => {
       const network = fetch(req)

@@ -54,6 +54,10 @@ python3 source/generate.py
 
 Move the page into `archive/`, point its home links at `../index.html` and the seal at `../logo_county_seal.png`, and leave a short redirect at the old address. Do not add it to the homepage or to the precache list in `sw.js`.
 
+## Analytics
+
+See [ANALYTICS.md](ANALYTICS.md) for PostHog / GA4 custom events (`location_click`, `location_action`, and older helpers) and the GA4 custom dimensions to register.
+
 ## Leave out of the folder
 
 Excel lock files (`~$*`), downloaded tool archives (`*.tgz`), and macOS `._*` files.

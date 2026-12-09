@@ -12,7 +12,7 @@
 
   gtag('config', 'G-3NSNSP7D0Z');
 </script>
-<!-- PostHog (cookieless, no session recording) -->
+<!-- PostHog (cookieless with session replay; inputs masked) -->
 <script>
 (function () {
   var host = location.hostname;
@@ -22,10 +22,25 @@
     api_host: "https://us.i.posthog.com",
     defaults: "2026-08-30",
     persistence: "memory",
-    disable_session_recording: true,
     autocapture: true,
     capture_pageview: true,
-    person_profiles: "identified_only"
+    person_profiles: "identified_only",
+    capture_exceptions: {
+      capture_unhandled_errors: true,
+      capture_unhandled_rejections: true,
+      capture_console_errors: false
+    },
+    session_recording: {
+      maskAllInputs: true,
+      maskCapturedNetworkRequestFn: (req) => {
+        try {
+          const u = new URL(req.name);
+          u.search = '';
+          req.name = u.toString();
+        } catch (e) {}
+        return req;
+      }
+    }
   });
   posthog.register({ site: "food-assistance-directory" });
 })();
@@ -4265,10 +4280,10 @@ function cardHtml(item) {
         ${item.schedule ? `<p>${localizeField(item.schedule)}</p>` : ""}
       </div>
       <div class="card-actions">
-        ${phone ? `<a href="${phone}" onclick="event.stopPropagation()">${t("call")}</a>` : ""}
+        ${phone ? `<a href="${phone}" data-loc-action="call" data-loc-id="${item.id}" data-loc-source="card" onclick="event.stopPropagation()">${t("call")}</a>` : ""}
         ${item.email ? `<a href="mailto:${item.email}" onclick="event.stopPropagation()">${t("email")}</a>` : ""}
-        ${maps ? `<a href="${maps}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${t("directions")}</a>` : ""}
-        ${item.website ? `<a href="${item.website}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${t("website")}</a>` : ""}
+        ${maps ? `<a href="${maps}" target="_blank" rel="noopener" data-loc-action="directions" data-loc-id="${item.id}" data-loc-source="card" onclick="event.stopPropagation()">${t("directions")}</a>` : ""}
+        ${item.website ? `<a href="${item.website}" target="_blank" rel="noopener" data-loc-action="website" data-loc-id="${item.id}" data-loc-source="card" onclick="event.stopPropagation()">${t("website")}</a>` : ""}
         <button type="button" data-copy="${item.id}">${t("copyText")}</button>
         <button type="button" data-detail="${item.id}">${t("details")}</button>
       </div>
@@ -4295,10 +4310,10 @@ function detailHtml(item) {
       ${item.town ? `<p class="detail-subtitle">${item.town}</p>` : ""}
       <div class="card-actions detail-actions">
         <button type="button" data-fav="${item.id}" aria-pressed="${fav}">${fav ? "★ " + t("saved") : "☆ " + t("save")}</button>
-        ${phone ? `<a href="${phone}">${t("call")}</a>` : ""}
+        ${phone ? `<a href="${phone}" data-loc-action="call" data-loc-id="${item.id}" data-loc-source="details">${t("call")}</a>` : ""}
         ${item.email ? `<a href="mailto:${item.email}">${t("email")}</a>` : ""}
-        ${maps ? `<a href="${maps}" target="_blank" rel="noopener">${t("directions")}</a>` : ""}
-        ${item.website ? `<a href="${item.website}" target="_blank" rel="noopener">${t("website")}</a>` : ""}
+        ${maps ? `<a href="${maps}" target="_blank" rel="noopener" data-loc-action="directions" data-loc-id="${item.id}" data-loc-source="details">${t("directions")}</a>` : ""}
+        ${item.website ? `<a href="${item.website}" target="_blank" rel="noopener" data-loc-action="website" data-loc-id="${item.id}" data-loc-source="details">${t("website")}</a>` : ""}
         <button type="button" data-copy="${item.id}">${t("copyText")}</button>
       </div>
       <div class="detail-sections">
@@ -4314,9 +4329,19 @@ function detailHtml(item) {
     </div>`;
 }
 
-function selectItem(id, fromMap) {
+// opts: boolean fromMap (legacy) or { fromMap, source }.
+// source "card" | "map_pin" | "details" fires location_click; omit for silent re-selects.
+function selectItem(id, opts) {
   const item = DIRECTORY.sites.find((s) => s.id === id);
   if (!item) return;
+  let fromMap = false;
+  let source = null;
+  if (typeof opts === "boolean") {
+    fromMap = opts;
+  } else if (opts && typeof opts === "object") {
+    fromMap = !!opts.fromMap;
+    source = opts.source || null;
+  }
   const prevId = state.selectedId;
   state.selectedId = id;
   document.body.classList.add("has-selection");
@@ -4331,6 +4356,7 @@ function selectItem(id, fromMap) {
       m.openPopup();
     }
   }
+  if (source) trackLocationClick(item, source);
   if (prevId !== id) {
     requestAnimationFrame(() => {
       document.getElementById("detail-heading")?.focus({ preventScroll: false });
@@ -4386,7 +4412,7 @@ function renderList() {
   }
   el.innerHTML = list.map(cardHtml).join("");
   el.querySelectorAll(".card").forEach((card) => {
-    const open = () => selectItem(card.dataset.id, false);
+    const open = () => selectItem(card.dataset.id, { source: "card" });
     card.addEventListener("click", (e) => {
       if (e.target.closest("a,button")) return;
       open();
@@ -4396,7 +4422,10 @@ function renderList() {
     btn.addEventListener("click", (e) => toggleFavorite(btn.getAttribute("data-fav"), e));
   });
   el.querySelectorAll("[data-detail]").forEach((btn) => {
-    btn.addEventListener("click", (e) => { e.stopPropagation(); selectItem(btn.getAttribute("data-detail"), false); });
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      selectItem(btn.getAttribute("data-detail"), { source: "details" });
+    });
   });
   el.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
@@ -4488,7 +4517,7 @@ function renderMap() {
     const cats = categoriesOf(item);
     const marker = L.marker([item.lat, item.lng]);
     marker.bindPopup(`<strong>${item.name}</strong><br>${item.town || ""}<br><em>${cats.map(catLabel).join(", ")}</em>${item.schedule ? "<br>" + localizeField(item.schedule) : ""}`);
-    marker.on("click", () => selectItem(item.id, true));
+    marker.on("click", () => selectItem(item.id, { source: "map_pin", fromMap: true }));
     marker.addTo(state.markerLayer);
     state.markers[item.id] = marker;
     bounds.push([item.lat, item.lng]);
@@ -4506,12 +4535,46 @@ function renderMap() {
 }
 
 
+function locationProps(item, extra) {
+  return Object.assign({
+    location_id: item && item.id ? item.id : "",
+    location_name: item && item.name ? item.name : "",
+    location_town: item && item.town ? item.town : "",
+  }, extra || {});
+}
+
 function trackEvent(event, properties) {
   try {
     if (window.posthog && typeof window.posthog.capture === "function") {
       window.posthog.capture(event, properties);
     }
   } catch (err) {}
+  try {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", event, properties || {});
+    }
+  } catch (err) {}
+}
+
+function captureException(err, properties) {
+  try {
+    if (window.posthog && typeof window.posthog.captureException === "function") {
+      window.posthog.captureException(err, properties);
+    }
+  } catch (_) {}
+}
+
+function trackLocationClick(item, source) {
+  if (!item || !source) return;
+  trackEvent("location_click", locationProps(item, { source: source }));
+}
+
+function trackLocationAction(item, action, source) {
+  if (!item || !action) return;
+  trackEvent("location_action", locationProps(item, {
+    action: action,
+    source: source || "details",
+  }));
 }
 
 function setView(view) {
@@ -4656,6 +4719,7 @@ async function searchNearAddress(query) {
   } catch (e) {
     status.textContent = t("searchFailedLoc");
     status.classList.add("is-error");
+    captureException(e, { feature: "search_near" });
   } finally {
     btn.disabled = false;
   }
@@ -4812,6 +4876,13 @@ function wireFilters() {
   document.getElementById("map-filters-btn")?.addEventListener("click", () => setToolbarSheetOpen(true));
   document.getElementById("share-btn").addEventListener("click", shareList);
   document.getElementById("print-btn").addEventListener("click", () => { trackEvent("data_downloaded", { format: "print" }); window.print(); });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-loc-action]");
+    if (!a) return;
+    const item = DIRECTORY.sites.find((s) => s.id === a.getAttribute("data-loc-id"));
+    if (!item) return;
+    trackLocationAction(item, a.getAttribute("data-loc-action"), a.getAttribute("data-loc-source") || "details");
+  });
   document.getElementById("lang-select").addEventListener("change", (e) => {
     state.lang = e.target.value || "en";
     localStorage.setItem(LANG_KEY, state.lang);
@@ -4865,7 +4936,14 @@ function wireFilters() {
         if (!document.getElementById("radius").value) document.getElementById("radius").value = "10";
         render();
       },
-      () => { btn.textContent = t("nearMe"); alert(t("geoFail")); },
+      (err) => {
+        btn.textContent = t("nearMe");
+        alert(t("geoFail"));
+        captureException(new Error("geolocation_failed"), {
+          feature: "geolocation",
+          code: err && err.code,
+        });
+      },
       { enableHighAccuracy: true, timeout: 10000 }
     );
   });
@@ -4908,7 +4986,9 @@ updateOnline();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").catch((err) => {
+      captureException(err, { feature: "service_worker" });
+    });
   });
 }
 

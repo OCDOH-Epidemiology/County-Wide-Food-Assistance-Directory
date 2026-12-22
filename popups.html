@@ -117,8 +117,20 @@ a { color: var(--forest); }
 .contacts a { font-weight: 700; }
 #popup-empty { margin: 0 0 2rem; font-size: 1.05rem; }
 .past { margin-top: 1rem; padding-top: 1.5rem; border-top: 3px solid var(--line); scroll-margin-top: 5rem; }
-.past-title { font-family: var(--display); font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin: 0 0 .35rem; color: var(--forest-d); }
-.past-lead { margin: 0 0 .5rem; color: var(--muted); }
+.past-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  cursor: pointer; list-style: none; padding: .25rem 0;
+}
+.past-toggle::-webkit-details-marker { display: none; }
+.past-toggle::after {
+  content: ""; width: .65rem; height: .65rem; flex: none;
+  border-right: 2.5px solid var(--forest); border-bottom: 2.5px solid var(--forest);
+  transform: rotate(45deg); transition: transform .2s ease; margin-right: .25rem;
+}
+.past[open] > .past-toggle::after { transform: rotate(-135deg); }
+.past-toggle:focus-visible { outline: 3px solid var(--leaf); outline-offset: 4px; border-radius: 6px; }
+.past-title { font-family: var(--display); font-size: clamp(1.6rem, 3.5vw, 2.1rem); font-weight: 700; margin: 0; color: var(--forest-d); }
+.past-lead { margin: .5rem 0 .5rem; color: var(--muted); }
 footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--muted); font-size: .92rem; }
 footer a { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
@@ -172,8 +184,8 @@ footer a { font-weight: 600; }
 <div id="popup-list" hidden>
 
 </div>
-<section id="past" class="past" aria-labelledby="past-heading">
-<h2 class="past-title" id="past-heading" data-i18n="pastTitle">Past pop-ups</h2>
+<details id="past" class="past">
+<summary class="past-toggle"><span class="past-title" data-i18n="pastTitle">Past pop-ups</span></summary>
 <p class="past-lead" data-i18n="pastLead">These events are over. They are listed for reference only.</p>
 <div id="popup-past">
 <section class="category" id="st-john-s-lutheran-church" data-ends="2026-12-12T13:00:00-05:00" aria-labelledby="st-john-s-lutheran-church-heading">
@@ -187,7 +199,7 @@ footer a { font-weight: 600; }
 </li></ul>
 </section>
 </div>
-</section>
+</details>
   </div>
 </main>
 <footer>

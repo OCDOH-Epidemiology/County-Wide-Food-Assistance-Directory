@@ -163,11 +163,11 @@ def render_events(current, past):
     return (
         f'<p id="popup-empty" data-i18n="empty"{" hidden" if current else ""}>No upcoming pop-ups right now. Check back soon.</p>\n'
         f'<div id="popup-list"{"" if current else " hidden"}>\n{render_blocks(current, used)}\n</div>\n'
-        f'<section id="past" class="past"{"" if past else " hidden"} aria-labelledby="past-heading">\n'
-        '<h2 class="past-title" id="past-heading" data-i18n="pastTitle">Past pop-ups</h2>\n'
+        f'<details id="past" class="past"{"" if past else " hidden"}>\n'
+        '<summary class="past-toggle"><span class="past-title" data-i18n="pastTitle">Past pop-ups</span></summary>\n'
         '<p class="past-lead" data-i18n="pastLead">These events are over. They are listed for reference only.</p>\n'
         f'<div id="popup-past">\n{render_blocks(past, used)}\n</div>\n'
-        "</section>"
+        "</details>"
     )
 
 

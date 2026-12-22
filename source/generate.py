@@ -139,14 +139,13 @@ def render_event(event, slug):
     return "\n".join(parts)
 
 
-def render_events(events):
-    empty = (
-        '<p id="popup-empty">No pop-ups right now. '
-        '<a href="index.html" data-keep-query>Back to the directory</a>.</p>'
-    )
-    if not events:
-        return empty + '\n<div id="popup-list" hidden></div>'
-    used = set()
+def past_events(events, now):
+    past = [event for event in events if datetime.fromisoformat(event["ends"]) <= now]
+    past.sort(key=lambda event: datetime.fromisoformat(event["ends"]), reverse=True)
+    return past
+
+
+def render_blocks(events, used):
     blocks = []
     for event in events:
         slug = slugify(event["title"])
@@ -156,8 +155,20 @@ def render_events(events):
             n += 1
         used.add(slug)
         blocks.append(render_event(event, slug))
-    hidden_empty = empty.replace('<p id="popup-empty">', '<p id="popup-empty" hidden>', 1)
-    return hidden_empty + '\n<div id="popup-list">\n' + "\n".join(blocks) + "\n</div>"
+    return "\n".join(blocks)
+
+
+def render_events(current, past):
+    used = set()
+    return (
+        f'<p id="popup-empty" data-i18n="empty"{" hidden" if current else ""}>No upcoming pop-ups right now. Check back soon.</p>\n'
+        f'<div id="popup-list"{"" if current else " hidden"}>\n{render_blocks(current, used)}\n</div>\n'
+        f'<section id="past" class="past"{"" if past else " hidden"} aria-labelledby="past-heading">\n'
+        '<h2 class="past-title" id="past-heading" data-i18n="pastTitle">Past pop-ups</h2>\n'
+        '<p class="past-lead" data-i18n="pastLead">These events are over. They are listed for reference only.</p>\n'
+        f'<div id="popup-past">\n{render_blocks(past, used)}\n</div>\n'
+        "</section>"
+    )
 
 
 def main():
@@ -168,13 +179,16 @@ def main():
         out_path.write_text(page, encoding="utf-8")
         print(f"Wrote {out_path.name} ({out_path.stat().st_size:,} bytes)")
 
-    current = upcoming_events(load_popups(), datetime.now(EASTERN))
+    popups = load_popups()
+    now = datetime.now(EASTERN)
+    current = upcoming_events(popups, now)
+    past = past_events(popups, now)
     public = json.dumps(current, indent=2, ensure_ascii=False) + "\n"
     (ROOT / "popups.json").write_text(public, encoding="utf-8")
-    print(f"Wrote popups.json ({len(current)} upcoming)")
+    print(f"Wrote popups.json ({len(current)} upcoming, {len(past)} past)")
 
     template = (SRC / "popups.template.html").read_text(encoding="utf-8")
-    page = template.replace("__EVENTS__", render_events(current))
+    page = template.replace("__EVENTS__", render_events(current, past))
     if "__EVENTS__" in page:
         raise SystemExit("Placeholder __EVENTS__ still present in popups.template.html")
     out = ROOT / "popups.html"

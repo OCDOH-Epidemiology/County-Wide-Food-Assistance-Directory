@@ -931,6 +931,7 @@ body.map-fullscreen .feedback-fab {
     <div class="hero-actions">
       <a class="btn btn-primary" href="#directory" data-i18n="browse">Browse Directory</a>
       <a class="btn btn-ghost" id="benefits-link" href="benefits.html" data-i18n="benefits">Benefits &amp; Programs</a>
+      <a class="btn btn-ghost" id="christmas-link" href="christmas.html" data-i18n="christmasMeals">Christmas Meals</a>
       <a class="btn btn-ghost" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=eNJirltrzk6qebofSu9Xq7x3SBdK4UNDrceMkQ1YzENUREZXQVlBNFowSUw1MFU0U01UM05ENkVERi4u" target="_blank" rel="noopener noreferrer" data-i18n-aria="feedbackAria" aria-label="Share feedback about this directory. Opens a survey in a new tab."><span data-i18n="feedback">Share Feedback</span></a>
     </div>
     <div class="meta-pills">
@@ -944,7 +945,7 @@ body.map-fullscreen .feedback-fab {
 <div class="banner" role="note">
   <div class="wrap"><strong data-i18n="callAheadStrong">Please call ahead.</strong> <span data-i18n="callAhead">Hours and availability change. Confirm before you go, and bring bags when visiting pantries.</span></div>
 </div>
-<a class="popup-callout" id="popups-link" href="popups.html" hidden><span data-i18n="popups">Pop Up Food Events</span></a>
+<a class="popup-callout" id="popups-link" href="popups.html"><span data-i18n="popups">Pop Up Food Events</span></a>
 
 <button type="button" class="toolbar-backdrop" id="toolbar-backdrop" tabindex="-1" aria-hidden="true" data-i18n-aria="hideFilters" aria-label="Hide filters"></button>
 <button type="button" class="toolbar-peek" id="toolbar-peek" aria-controls="directory" aria-expanded="false" data-i18n-aria="showFilters" aria-label="Show filters">
@@ -1182,6 +1183,7 @@ const I18N = {
     "lead": "Find pantries, meals, benefits, and markets near you — filter by town, day, and program type.",
     "browse": "Browse Directory",
     "benefits": "Benefits & Programs",
+    "christmasMeals": "Christmas Meals",
     "popups": "Pop Up Food Events",
     "updated": "Updated 11.30.26",
     "listMap": "List + Map",
@@ -1328,6 +1330,7 @@ const I18N = {
     "lead": "Encuentre despensas, comidas, beneficios y mercados cerca de usted — filtre por pueblo, día y tipo de programa.",
     "browse": "Ver directorio",
     "benefits": "Beneficios y programas",
+    "christmasMeals": "Comidas de Navidad",
     "popups": "Eventos de comida emergentes",
     "updated": "Actualizado el 30 de noviembre de 2026",
     "listMap": "Lista + Mapa",
@@ -1474,6 +1477,7 @@ const I18N = {
     "lead": "געפֿינט עסן פּאַנטריס, מאָלצייַטן, בענעפֿיטן און מאַרקן נאָענט צו אײַך.",
     "browse": "זעט דעם וועגווייַזער",
     "benefits": "בענעפֿיטן און פּראָגראַמען",
+    "christmasMeals": "יום־טובֿ מאָלצײַטן",
     "popups": "צײַטווײַליקע עסן־געשעענישן",
     "updated": "דערהײַנט 30 נאָוועמבער 2026",
     "listMap": "ליסטע + מאַפּע",
@@ -1620,6 +1624,7 @@ const I18N = {
     "lead": "查找附近的食品分发点、餐食、福利项目和市场 — 可按城镇、日期和类型筛选。",
     "browse": "浏览目录",
     "benefits": "福利与项目",
+    "christmasMeals": "圣诞餐点",
     "popups": "临时食品活动",
     "updated": "更新于 2026年11月30日",
     "listMap": "列表 + 地图",
@@ -1766,6 +1771,7 @@ const I18N = {
     "lead": "Jwenn depo manje, repa, benefis ak mache tou pre ou — filtre pa vil, jou, ak kalite pwogram.",
     "browse": "Gade anyè a",
     "benefits": "Benefis ak pwogram",
+    "christmasMeals": "Repa Nwèl",
     "popups": "Evènman manje pop-up",
     "updated": "Mizajou 30 novanm 2026",
     "listMap": "Lis + Kat",
@@ -1912,6 +1918,7 @@ const I18N = {
     "lead": "ابحث عن بنوك الطعام والوجبات والمزايا والأسواق بالقرب منك — صفِّ حسب البلدة واليوم ونوع البرنامج.",
     "browse": "تصفح الدليل",
     "benefits": "المزايا والبرامج",
+    "christmasMeals": "وجبات عيد الميلاد",
     "popups": "فعاليات الطعام المؤقتة",
     "updated": "محدَّث 30 نوفمبر 2026",
     "listMap": "قائمة + خريطة",
@@ -2058,6 +2065,7 @@ const I18N = {
     "lead": "מצאו מזווה מזון, ארוחות, הטבות ושווקים לידכם — סננו לפי יישוב, יום וסוג תוכנית.",
     "browse": "עיון במדריך",
     "benefits": "הטבות ותוכניות",
+    "christmasMeals": "ארוחות חג המולד",
     "popups": "אירועי מזון זמניים",
     "updated": "עודכן 30 בנובמבר 2026",
     "listMap": "רשימה + מפה",
@@ -2204,6 +2212,7 @@ const I18N = {
     "lead": "Найдите продовольственные пункты, питание, пособия и рынки рядом — фильтруйте по городу, дню и типу программы.",
     "browse": "Открыть справочник",
     "benefits": "Пособия и программы",
+    "christmasMeals": "Рождественские обеды",
     "popups": "Выездные раздачи еды",
     "updated": "Обновлено: 30 ноября 2026",
     "listMap": "Список + карта",
@@ -4610,6 +4619,8 @@ function syncCrossLinks() {
   const q = prefsQuery();
   const benefits = document.getElementById("benefits-link");
   if (benefits) benefits.href = `benefits.html${q}`;
+  const christmas = document.getElementById("christmas-link");
+  if (christmas) christmas.href = `christmas.html${q}`;
   const popups = document.getElementById("popups-link");
   if (popups) popups.href = `popups.html${q}`;
 }
@@ -5020,27 +5031,6 @@ wireMobileToolbar();
 wireFeedbackFab();
 applyI18n();
 render();
-</script>
-<script>
-(function () {
-  var link = document.getElementById("popups-link");
-  if (!link) return;
-  var timer = 0;
-  function apply(events) {
-    var now = Date.now();
-    var next = Infinity;
-    (events || []).forEach(function (event) {
-      var ends = Date.parse(event.ends);
-      if (ends > now && ends < next) next = ends;
-    });
-    link.hidden = !(next < Infinity);
-    if (timer) clearTimeout(timer);
-    if (next < Infinity) timer = setTimeout(function () { apply(events); }, Math.min(next - Date.now(), 2147483647) + 250);
-  }
-  fetch("popups.json").then(function (res) {
-    return res.ok ? res.json() : [];
-  }).then(apply).catch(function () { link.hidden = true; });
-})();
 </script>
 </body>
 </html>

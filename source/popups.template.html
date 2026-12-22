@@ -40,7 +40,7 @@
 :root {
   --ink: #1a2a22; --muted: #4a5b51; --paper: #f3f6f2; --surface: #ffffff;
   --line: #c9d5cc; --forest: #1f5c45; --forest-d: #143d2e; --leaf: #2f8f65;
-  --gold-s: #f3e6b0;
+  --gold: #c9a227; --gold-s: #f3e6b0;
   --font: "Source Sans 3", system-ui, sans-serif; --display: "Fraunces", Georgia, serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -71,6 +71,23 @@ a { color: var(--forest); }
 .brand-text { display: grid; gap: .15rem; min-width: 0; }
 .brand-name { font-family: var(--display); font-size: clamp(1.15rem, 2.8vw, 1.55rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
 .brand-sub { font-size: .82rem; color: #c5d9ce; font-weight: 600; }
+.header-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.lang-select-wrap { display: flex; align-items: center; gap: .4rem; }
+.lang-select-wrap label { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #dce9e1; }
+.lang-select-wrap select {
+  border: 1px solid rgba(255,255,255,.45); background: rgba(12,32,24,.45); color: #fff;
+  border-radius: 999px; padding: .4rem .8rem; font-weight: 600; max-width: 13rem;
+}
+.lang-select-wrap select option { color: #1a2a22; background: #fff; }
+.bw-toggle {
+  display: inline-flex; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28);
+  border-radius: 999px; padding: .12rem;
+}
+.bw-toggle button {
+  border: 0; background: transparent; color: #e8f2ec; border-radius: 999px;
+  padding: .35rem .7rem; font-weight: 700; cursor: pointer; font-size: .85rem;
+}
+.bw-toggle button[aria-pressed="true"] { background: var(--gold); color: #1a1808; }
 .btn { appearance: none; border: 0; border-radius: 999px; padding: .55rem 1rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
 .btn:focus-visible, a:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
 .btn-back { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35); }
@@ -99,6 +116,9 @@ a { color: var(--forest); }
 .contacts { margin: 1rem 0 0; }
 .contacts a { font-weight: 700; }
 #popup-empty { margin: 0 0 2rem; font-size: 1.05rem; }
+.past { margin-top: 1rem; padding-top: 1.5rem; border-top: 3px solid var(--line); scroll-margin-top: 5rem; }
+.past-title { font-family: var(--display); font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin: 0 0 .35rem; color: var(--forest-d); }
+.past-lead { margin: 0 0 .5rem; color: var(--muted); }
 footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--muted); font-size: .92rem; }
 footer a { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
@@ -109,54 +129,254 @@ footer a { font-weight: 600; }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to pop-up events</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to pop-up events</a>
 <header class="site-header">
   <div class="wrap">
     <div class="brand-lockup">
       <a href="index.html" data-keep-query>
         <img class="brand-seal" src="logo_county_seal.png" alt="Orange County, NY seal" width="397" height="398" />
         <div class="brand-text">
-          <div class="brand-name">Orange County Food Assistance Directory</div>
-          <div class="brand-sub">Pop-up food events</div>
+          <div class="brand-name" data-i18n="brand">Orange County Food Assistance Directory</div>
+          <div class="brand-sub" data-i18n="pageTitle">Pop-up food events</div>
         </div>
       </a>
     </div>
-    <a class="btn btn-back" href="index.html" data-keep-query>Back to directory</a>
+    <div class="header-controls">
+      <div class="lang-select-wrap">
+        <label for="lang-select" data-i18n="language">Language</label>
+        <select id="lang-select">
+          <option value="en">English</option>
+          <option value="es">Español · Spanish</option>
+          <option value="yi">ייִדיש · Yiddish</option>
+          <option value="zh">中文 · Chinese</option>
+          <option value="ht">Kreyòl Ayisyen · Haitian Creole</option>
+          <option value="ar">العربية · Arabic</option>
+          <option value="he">עברית · Hebrew</option>
+          <option value="ru">Русский · Russian</option>
+        </select>
+      </div>
+      <div class="bw-toggle">
+        <button type="button" id="low-bw" aria-pressed="false" data-i18n="lowBw">Low data</button>
+      </div>
+      <a class="btn btn-back" href="index.html" data-keep-query data-i18n="backDirectory">Back to directory</a>
+    </div>
   </div>
 </header>
 <main id="main">
   <div class="wrap">
     <header class="page-hero">
-      <h1>Pop Up Food Events</h1>
-      <p>One-time food distributions in Orange County. A listing stays here until the event is over, then it comes off this page.</p>
+      <h1 data-i18n="heroTitle">Pop Up Food Events</h1>
+      <p data-i18n="heroLead">One-time food distributions in Orange County. When an event is over, it moves to Past pop-ups at the bottom of this page.</p>
     </header>
     __EVENTS__
   </div>
 </main>
 <footer>
   <div class="wrap">
-    <p>Questions about this directory: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · Call <a href="tel:211">211</a> for local help.</p>
-    <p>This site uses privacy-friendly, cookieless analytics to understand which data is most used.</p>
-    <p><a href="index.html" data-keep-query>Back to directory</a> · <a href="#main">Back to top</a> · <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=eNJirltrzk6qebofSu9Xq7x3SBdK4UNDrceMkQ1YzENUREZXQVlBNFowSUw1MFU0U01UM05ENkVERi4u" target="_blank" rel="noopener noreferrer">Share feedback</a></p>
+    <p data-i18n-html="contact">Questions about this directory: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · Call <a href="tel:211">211</a> for local help.</p>
+    <p data-i18n="analyticsNote">This site uses privacy-friendly, cookieless analytics to understand which data is most used.</p>
+    <p><a href="index.html" data-keep-query data-i18n="backDirectory">Back to directory</a> · <a href="#main" data-i18n="top">Back to top</a> · <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=eNJirltrzk6qebofSu9Xq7x3SBdK4UNDrceMkQ1YzENUREZXQVlBNFowSUw1MFU0U01UM05ENkVERi4u" target="_blank" rel="noopener noreferrer" data-i18n="feedback">Share feedback</a></p>
   </div>
 </footer>
 <script>
+const LANG_KEY = "oc-food-lang-v1";
 const BW_KEY = "oc-food-lowbw-v1";
-if (new URLSearchParams(location.search).get("bw") === "1" || localStorage.getItem(BW_KEY) === "1") {
-  document.body.classList.add("low-bw");
-}
-const qs = location.search;
-if (qs) {
+const RTL = new Set(["ar", "he", "yi"]);
+const I18N = {
+  en: {
+    skip: "Skip to pop-up events",
+    brand: "Orange County Food Assistance Directory",
+    pageTitle: "Pop-up food events",
+    language: "Language",
+    lowBw: "Low data",
+    backDirectory: "Back to directory",
+    heroTitle: "Pop Up Food Events",
+    heroLead: "One-time food distributions in Orange County. When an event is over, it moves to Past pop-ups at the bottom of this page.",
+    empty: "No upcoming pop-ups right now. Check back soon.",
+    pastTitle: "Past pop-ups",
+    pastLead: "These events are over. They are listed for reference only.",
+    contact: 'Questions about this directory: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · Call <a href="tel:211">211</a> for local help.',
+    analyticsNote: "This site uses privacy-friendly, cookieless analytics to understand which data is most used.",
+    top: "Back to top",
+    feedback: "Share feedback",
+  },
+  es: {
+    skip: "Ir a los eventos temporales de comida",
+    brand: "Directorio de Asistencia Alimentaria del Condado de Orange",
+    pageTitle: "Eventos temporales de comida",
+    language: "Idioma",
+    lowBw: "Pocos datos",
+    backDirectory: "Volver al directorio",
+    heroTitle: "Eventos temporales de comida",
+    heroLead: "Distribuciones únicas de alimentos en el Condado de Orange. Cuando un evento termina, pasa a Eventos anteriores al final de esta página.",
+    empty: "No hay eventos próximos en este momento. Vuelva a consultar pronto.",
+    pastTitle: "Eventos anteriores",
+    pastLead: "Estos eventos ya terminaron. Se muestran solo como referencia.",
+    contact: 'Preguntas sobre este directorio: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · Llame al <a href="tel:211">211</a> para ayuda local.',
+    analyticsNote: "Este sitio usa análisis sin cookies que respetan su privacidad para entender qué información se usa más.",
+    top: "Volver arriba",
+    feedback: "Enviar comentarios",
+  },
+  yi: {
+    skip: "שפּרינגען צו צײַטווײַליקע שפּײַז־געשעענישן",
+    brand: "אָראַנדזש קאַונטי שפּײַז־הילף פֿאַרצײכעניש",
+    pageTitle: "צײַטווײַליקע שפּײַז־געשעענישן",
+    language: "שפּראַך",
+    lowBw: "ווייניק דאַטן",
+    backDirectory: "צוריק צום פֿאַרצײכעניש",
+    heroTitle: "צײַטווײַליקע שפּײַז־געשעענישן",
+    heroLead: "אײן־מאָליקע שפּײַז־פֿאַרטײלונגען אין אָראַנדזש קאַונטי. ווען אַ געשעעניש ענדיקט זיך, גײט עס אַריבער צו פֿריִערדיקע געשעענישן אונטן אויף דעם זײַטל.",
+    empty: "איצט זײַנען נישטאָ קײן קומענדיקע געשעענישן. קוקט ווידער באַלד.",
+    pastTitle: "פֿריִערדיקע געשעענישן",
+    pastLead: "די דאָזיקע געשעענישן זײַנען שוין פֿאַרבײַ. זײ ווערן געוויזן נאָר פֿאַר אינפֿאָרמאַציע.",
+    contact: 'פֿראַגעס וועגן דעם פֿאַרצײכעניש: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · רופֿט <a href="tel:211">211</a> פֿאַר אָרטיקער הילף.',
+    analyticsNote: "דאָס זײַטל ניצט פּריוואַטקײט־פֿרײַנדלעכע אַנאַליטיקס אָן קוקיס צו פֿאַרשטײן וועלכע דאַטן ווערן מערסטנס געניצט.",
+    top: "צוריק צום אָנהײב",
+    feedback: "טײלט אָפּרוף",
+  },
+  zh: {
+    skip: "跳至临时食品发放活动",
+    brand: "奥兰治县食品援助名录",
+    pageTitle: "临时食品发放活动",
+    language: "语言",
+    lowBw: "省流量",
+    backDirectory: "返回名录",
+    heroTitle: "临时食品发放活动",
+    heroLead: "奥兰治县的一次性食品发放活动。活动结束后，会移至本页底部的“往期活动”。",
+    empty: "目前没有即将举行的活动。请稍后再来查看。",
+    pastTitle: "往期活动",
+    pastLead: "这些活动已经结束，仅供参考。",
+    contact: '关于本名录的问题：<a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · 拨打 <a href="tel:211">211</a> 获取本地帮助。',
+    analyticsNote: "本网站使用保护隐私、无 Cookie 的统计工具，以了解哪些信息最常被使用。",
+    top: "返回顶部",
+    feedback: "提供反馈",
+  },
+  ht: {
+    skip: "Ale nan evènman distribisyon manje yo",
+    brand: "Repètwa Èd Alimantè Konte Orange",
+    pageTitle: "Evènman distribisyon manje",
+    language: "Lang",
+    lowBw: "Ti done",
+    backDirectory: "Retounen nan repètwa a",
+    heroTitle: "Evènman Distribisyon Manje",
+    heroLead: "Distribisyon manje yon sèl fwa nan Konte Orange. Lè yon evènman fini, li ale nan Evènman ki pase yo anba paj sa a.",
+    empty: "Pa gen evènman k ap vini kounye a. Tounen tcheke byento.",
+    pastTitle: "Evènman ki pase yo",
+    pastLead: "Evènman sa yo fini deja. Yo la sèlman pou referans.",
+    contact: 'Kesyon sou repètwa sa a: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · Rele <a href="tel:211">211</a> pou èd lokal.',
+    analyticsNote: "Sit sa a itilize estatistik san bonbon ki respekte vi prive pou konprann ki enfòmasyon moun plis itilize.",
+    top: "Retounen anlè",
+    feedback: "Pataje kòmantè",
+  },
+  ar: {
+    skip: "الانتقال إلى فعاليات توزيع الطعام المؤقتة",
+    brand: "دليل المساعدة الغذائية لمقاطعة أورانج",
+    pageTitle: "فعاليات توزيع الطعام المؤقتة",
+    language: "اللغة",
+    lowBw: "بيانات قليلة",
+    backDirectory: "العودة إلى الدليل",
+    heroTitle: "فعاليات توزيع الطعام المؤقتة",
+    heroLead: "عمليات توزيع طعام لمرة واحدة في مقاطعة أورانج. عند انتهاء الفعالية، تنتقل إلى قسم الفعاليات السابقة أسفل هذه الصفحة.",
+    empty: "لا توجد فعاليات قادمة حاليًا. يرجى العودة قريبًا.",
+    pastTitle: "الفعاليات السابقة",
+    pastLead: "انتهت هذه الفعاليات. وهي معروضة للاطلاع فقط.",
+    contact: 'أسئلة حول هذا الدليل: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · اتصل على <a href="tel:211">211</a> للمساعدة المحلية.',
+    analyticsNote: "يستخدم هذا الموقع تحليلات تحترم الخصوصية وبدون ملفات تعريف ارتباط لفهم البيانات الأكثر استخدامًا.",
+    top: "العودة للأعلى",
+    feedback: "شارك بملاحظاتك",
+  },
+  he: {
+    skip: "דלג לאירועי חלוקת מזון זמניים",
+    brand: "מדריך הסיוע במזון של מחוז אורנג׳",
+    pageTitle: "אירועי חלוקת מזון זמניים",
+    language: "שפה",
+    lowBw: "נתונים מופחתים",
+    backDirectory: "חזרה למדריך",
+    heroTitle: "אירועי חלוקת מזון זמניים",
+    heroLead: "חלוקות מזון חד-פעמיות במחוז אורנג׳. כשאירוע מסתיים, הוא עובר לאירועים קודמים בתחתית העמוד.",
+    empty: "אין כרגע אירועים קרובים. בדקו שוב בקרוב.",
+    pastTitle: "אירועים קודמים",
+    pastLead: "אירועים אלה הסתיימו. הם מוצגים לעיון בלבד.",
+    contact: 'שאלות על מדריך זה: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · חייגו <a href="tel:211">211</a> לעזרה מקומית.',
+    analyticsNote: "אתר זה משתמש בניתוח נתונים ידידותי לפרטיות ללא עוגיות כדי להבין אילו נתונים משמשים ביותר.",
+    top: "חזרה למעלה",
+    feedback: "שליחת משוב",
+  },
+  ru: {
+    skip: "Перейти к разовым раздачам продуктов",
+    brand: "Справочник продовольственной помощи округа Ориндж",
+    pageTitle: "Разовые раздачи продуктов",
+    language: "Язык",
+    lowBw: "Экономия трафика",
+    backDirectory: "Назад к справочнику",
+    heroTitle: "Разовые раздачи продуктов",
+    heroLead: "Разовые раздачи продуктов в округе Ориндж. После окончания мероприятие переносится в раздел «Прошедшие раздачи» внизу страницы.",
+    empty: "Сейчас нет предстоящих раздач. Загляните позже.",
+    pastTitle: "Прошедшие раздачи",
+    pastLead: "Эти мероприятия уже прошли. Они показаны только для справки.",
+    contact: 'Вопросы об этом справочнике: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · Позвоните <a href="tel:211">211</a> для местной помощи.',
+    analyticsNote: "Этот сайт использует аналитику без файлов cookie для понимания того, какие данные наиболее востребованы.",
+    top: "Наверх",
+    feedback: "Оставить отзыв",
+  },
+};
+
+const params = new URLSearchParams(location.search);
+let currentLang = params.get("lang") || localStorage.getItem(LANG_KEY) || "en";
+if (!I18N[currentLang]) currentLang = "en";
+let lowBw = params.get("bw") === "1" || localStorage.getItem(BW_KEY) === "1";
+
+function syncLinks() {
+  const q = new URLSearchParams();
+  if (currentLang !== "en") q.set("lang", currentLang);
+  if (lowBw) q.set("bw", "1");
+  const qs = q.toString() ? "?" + q.toString() : "";
   document.querySelectorAll("[data-keep-query]").forEach((a) => {
     a.href = a.getAttribute("href").split("?")[0] + qs;
   });
 }
+
+function applyLang(lang) {
+  currentLang = I18N[lang] ? lang : "en";
+  localStorage.setItem(LANG_KEY, currentLang);
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = RTL.has(currentLang) ? "rtl" : "ltr";
+  const dict = I18N[currentLang];
+  document.title = dict.pageTitle + " · " + dict.brand;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] != null) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key] != null) el.innerHTML = dict[key];
+  });
+  const sel = document.getElementById("lang-select");
+  if (sel) sel.value = currentLang;
+  syncLinks();
+}
+
+function applyBw(on) {
+  lowBw = !!on;
+  localStorage.setItem(BW_KEY, lowBw ? "1" : "0");
+  document.body.classList.toggle("low-bw", lowBw);
+  const btn = document.getElementById("low-bw");
+  if (btn) btn.setAttribute("aria-pressed", lowBw ? "true" : "false");
+  syncLinks();
+}
+
+applyLang(currentLang);
+applyBw(lowBw);
+
+document.getElementById("lang-select").addEventListener("change", (e) => applyLang(e.target.value));
+document.getElementById("low-bw").addEventListener("click", () => applyBw(!lowBw));
 function dropExpired() {
   var now = Date.now();
   var next = Infinity;
+  var pastList = document.getElementById("popup-past");
   document.querySelectorAll("#popup-list [data-ends]").forEach(function (el) {
     var ends = Date.parse(el.getAttribute("data-ends"));
-    if (!(ends > now)) el.remove();
+    if (!(ends > now)) pastList.prepend(el);
     else if (ends < next) next = ends;
   });
   var list = document.getElementById("popup-list");
@@ -164,6 +384,7 @@ function dropExpired() {
   var any = list && list.querySelector("[data-ends]");
   if (empty) empty.hidden = !!any;
   if (list) list.hidden = !any;
+  document.getElementById("past").hidden = !pastList.querySelector("[data-ends]");
   if (next < Infinity) setTimeout(dropExpired, Math.min(next - Date.now(), 2147483647) + 250);
 }
 dropExpired();

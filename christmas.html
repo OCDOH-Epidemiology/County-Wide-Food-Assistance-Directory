@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3NSNSP7D0Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3NSNSP7D0Z');
+</script>
+<!-- PostHog (cookieless with session replay; inputs masked) -->
+<script>
+(function () {
+  var host = location.hostname;
+  if (host === "localhost" || host === "127.0.0.1" || location.protocol === "file:") return;
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_n5zA2Th4K5AFNg9P4eEHaNDNZ3zvv5rkEfVQuJqMgr32", {
+    api_host: "https://us.i.posthog.com",
+    defaults: "2026-08-30",
+    persistence: "memory",
+    autocapture: true,
+    capture_pageview: true,
+    person_profiles: "identified_only",
+    capture_exceptions: {
+      capture_unhandled_errors: true,
+      capture_unhandled_rejections: true,
+      capture_console_errors: false
+    },
+    session_recording: {
+      maskAllInputs: true,
+      maskCapturedNetworkRequestFn: (req) => {
+        try {
+          const u = new URL(req.name);
+          u.search = '';
+          req.name = u.toString();
+        } catch (e) {}
+        return req;
+      }
+    }
+  });
+  posthog.register({ site: "food-assistance-directory" });
+})();
+</script>
+<title>Christmas Meals · Orange County Food Assistance Directory</title>
+<meta name="author" content="Dayquan Crandell" />
+<meta name="description" content="Find free Christmas and holiday community meals across Orange County, NY." />
+<meta name="theme-color" content="#1f5c45" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --ink: #1a2a22; --muted: #4a5b51; --paper: #f3f6f2; --surface: #ffffff;
+  --line: #c9d5cc; --forest: #1f5c45; --forest-d: #143d2e; --leaf: #2f8f65;
+  --gold: #c9a227; --gold-s: #f3e6b0; --warn: #9a4a1c; --sky: #dfece6;
+  --shadow: 0 1px 2px rgba(20,40,30,.06), 0 10px 28px rgba(20,40,30,.08);
+  --radius: 14px; --font: "Source Sans 3", system-ui, sans-serif; --display: "Fraunces", Georgia, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--paper); line-height: 1.5; min-height: 100vh; }
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(47,143,101,.12), transparent 55%),
+    linear-gradient(180deg, #e8efe9 0%, var(--paper) 38%, #f5f7f4 100%);
+}
+body.low-bw::before { background: var(--paper); }
+body.low-bw { --font: system-ui, sans-serif; --display: Georgia, serif; }
+img { max-width: 100%; display: block; }
+a { color: var(--forest); }
+button { font: inherit; }
+.wrap { width: min(980px, calc(100% - 2rem)); margin-inline: auto; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--forest); color: #fff; padding: .6rem 1rem; z-index: 100; border-radius: 0 0 8px 0; font-weight: 700; }
+.skip-link:focus { left: 0; }
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(20,61,46,.94); color: #f4faf6;
+  backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.site-header .wrap { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: space-between; padding: .85rem 0; }
+.brand-lockup a { display: flex; align-items: center; gap: .65rem; color: inherit; text-decoration: none; }
+.brand-seal { width: 40px; height: 40px; flex: none; }
+.brand-text { display: grid; gap: .15rem; min-width: 0; }
+.brand-name { font-family: var(--display); font-size: clamp(1.15rem, 2.8vw, 1.55rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+.brand-sub { font-size: .82rem; color: #c5d9ce; font-weight: 600; }
+.header-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.lang-select-wrap { display: flex; align-items: center; gap: .4rem; }
+.lang-select-wrap label { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #dce9e1; }
+.lang-select-wrap select {
+  border: 1px solid rgba(255,255,255,.45); background: rgba(12,32,24,.45); color: #fff;
+  border-radius: 999px; padding: .4rem .8rem; font-weight: 600; max-width: 13rem;
+}
+.lang-select-wrap select option { color: #1a2a22; background: #fff; }
+.bw-toggle {
+  display: inline-flex; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28);
+  border-radius: 999px; padding: .12rem;
+}
+.bw-toggle button {
+  border: 0; background: transparent; color: #e8f2ec; border-radius: 999px;
+  padding: .35rem .7rem; font-weight: 700; cursor: pointer; font-size: .85rem;
+}
+.bw-toggle button[aria-pressed="true"] { background: var(--gold); color: #1a1808; }
+.btn { appearance: none; border: 0; border-radius: 999px; padding: .55rem 1rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
+.btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+.btn-back { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+.page-hero { padding: 2rem 0 1.25rem; }
+.page-hero h1 { font-family: var(--display); font-size: clamp(0.92rem, 2.7vw, 2.55rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .65rem; white-space: nowrap; color: var(--forest-d); }
+@media (max-width: 349px) {
+  .page-hero h1 { white-space: normal; font-size: 1.35rem; }
+}
+.page-hero p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+.pills { display: flex; flex-wrap: wrap; gap: .45rem; margin: .15rem 0 1rem; }
+.pill { font-size: .82rem; font-weight: 700; padding: .35rem .75rem; border-radius: 999px; background: var(--gold-s); color: #3f320c; }
+.category { padding: 1.5rem 0 1.75rem; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+.category h2 { font-family: var(--display); font-size: clamp(1.45rem, 3vw, 1.85rem); margin: 0 0 .35rem; color: var(--forest-d); }
+.lede { margin: 0 0 1rem; }
+.facts { margin: 0 0 1.15rem; padding: 0; list-style: none; display: grid; gap: .35rem; }
+.facts li { padding-left: 1rem; position: relative; }
+.facts li::before { content: ""; position: absolute; left: 0; top: .55em; width: .4rem; height: .4rem; border-radius: 999px; background: var(--leaf); }
+.loc-grid { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 720px) {
+  .loc-grid { grid-template-columns: 1fr 1fr; }
+  .loc-grid:has(> :only-child) { grid-template-columns: 1fr; }
+}
+.loc-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 1rem 1.05rem 1.05rem; box-shadow: 0 1px 0 rgba(20,40,30,.03);
+  display: grid; gap: .35rem; align-content: start;
+}
+.loc-card h3 { font-family: var(--display); font-size: 1.15rem; margin: 0; line-height: 1.25; color: var(--forest-d); }
+.town { margin: 0; font-size: .82rem; font-weight: 700; color: var(--forest); }
+.loc-card address { font-style: normal; margin: 0; }
+.dir {
+  justify-self: start; margin-top: .35rem; text-decoration: none; font-weight: 700;
+  border-bottom: 1px solid rgba(31,92,69,.35);
+}
+.note { margin: 1rem 0 0; color: var(--muted); font-size: .95rem; }
+.contacts { margin: 1rem 0 0; }
+.contacts a { font-weight: 700; }
+.more-info {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .75rem 1.25rem; margin: 1.25rem 0 0; padding: 1rem 1.15rem;
+  background: var(--forest-d); color: #f7fbf8; text-decoration: none;
+  border-radius: 12px; font-weight: 650; font-size: 1.08rem; line-height: 1.35;
+}
+.more-info:hover { filter: brightness(1.08); }
+.more-info-action {
+  background: var(--gold); color: #1a1808; border-radius: 999px;
+  padding: .55rem 1.05rem; font-weight: 700; white-space: nowrap;
+}
+footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--muted); font-size: .92rem; }
+footer a { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+@media print { .site-header .btn { display: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to Christmas meals</a>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand-lockup">
+      <a href="index.html" data-keep-query>
+        <img class="brand-seal" src="logo_county_seal.png" alt="Orange County, NY seal" width="397" height="398" />
+        <div class="brand-text">
+          <div class="brand-name" data-i18n="brand">Orange County Food Assistance Directory</div>
+          <div class="brand-sub" data-i18n="pageTitle">Christmas Meals</div>
+        </div>
+      </a>
+    </div>
+    <div class="header-controls">
+      <div class="lang-select-wrap">
+        <label for="lang-select" data-i18n="language">Language</label>
+        <select id="lang-select">
+          <option value="en">English</option>
+          <option value="es">Español · Spanish</option>
+          <option value="yi">ייִדיש · Yiddish</option>
+          <option value="zh">中文 · Chinese</option>
+          <option value="ht">Kreyòl Ayisyen · Haitian Creole</option>
+          <option value="ar">العربية · Arabic</option>
+          <option value="he">עברית · Hebrew</option>
+          <option value="ru">Русский · Russian</option>
+        </select>
+      </div>
+      <div class="bw-toggle">
+        <button type="button" id="low-bw" aria-pressed="false" data-i18n="lowBw">Low data</button>
+      </div>
+      <a class="btn btn-back" href="index.html" data-keep-query data-i18n="backDirectory">Back to directory</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <header class="page-hero">
+      <h1 data-i18n="heroTitle">Find Christmas Meals in Orange County</h1>
+      <p data-i18n="heroLead">Holiday meals from different organizations, arranged by date. Each section has its own date, time, and rules.</p>
+    </header>
+
+    <section class="category" id="newburgh-holiday-table" aria-labelledby="newburgh-holiday-table-heading">
+      <h2 id="newburgh-holiday-table-heading">Newburgh Holiday Table</h2>
+      <div class="pills">
+        <span class="pill" data-i18n="nhtDate">Friday, December 25, 2026</span>
+        <span class="pill" data-i18n="nhtTime">2:00 p.m. to 6:00 p.m.</span>
+        <span class="pill" data-i18n="free">Free</span>
+      </div>
+      <p class="lede" data-i18n="nhtLede">Free holiday community meal. Come and spend time with your Newburgh family.</p>
+      <ul class="loc-grid">
+        <li class="loc-card">
+          <h3>Newburgh Armory Unity Center</h3>
+          <p class="town">Newburgh</p>
+          <address>Larkin Center<br>321 William Street<br>Newburgh, NY 12550</address>
+          <a class="dir" href="https://maps.google.com/?q=321%20William%20Street%2C%20Newburgh%2C%20NY%2012550" target="_blank" rel="noopener noreferrer" data-i18n="directions">Directions</a>
+        </li>
+      </ul>
+      <p class="contacts"><span data-i18n="questions">Questions:</span> <a href="mailto:NewburghHT@gmail.com">NewburghHT@gmail.com</a> · <a href="https://www.newburghholidaytable.org" target="_blank" rel="noopener noreferrer">www.newburghholidaytable.org</a></p>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p data-i18n-html="contact">Questions about this directory: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · Call <a href="tel:211">211</a> for local help.</p>
+    <p data-i18n="analyticsNote">This site uses privacy-friendly, cookieless analytics to understand which data is most used.</p>
+    <p><a href="index.html" data-keep-query data-i18n="backDirectory">Back to directory</a> · <a href="#main" data-i18n="top">Back to top</a> · <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=eNJirltrzk6qebofSu9Xq7x3SBdK4UNDrceMkQ1YzENUREZXQVlBNFowSUw1MFU0U01UM05ENkVERi4u" target="_blank" rel="noopener noreferrer" data-i18n="feedback">Share feedback</a></p>
+  </div>
+</footer>
+<script>
+const LANG_KEY = "oc-food-lang-v1";
+const BW_KEY = "oc-food-lowbw-v1";
+const RTL = new Set(["ar", "he", "yi"]);
+const I18N = {
+  en: {
+    skip: "Skip to Christmas meals",
+    brand: "Orange County Food Assistance Directory",
+    pageTitle: "Christmas Meals",
+    language: "Language",
+    lowBw: "Low data",
+    backDirectory: "Back to directory",
+    heroTitle: "Find Christmas Meals in Orange County",
+    heroLead: "Holiday meals from different organizations, arranged by date. Each section has its own date, time, and rules.",
+    nhtDate: "Friday, December 25, 2026",
+    nhtTime: "2:00 p.m. to 6:00 p.m.",
+    free: "Free",
+    nhtLede: "Free holiday community meal. Come and spend time with your Newburgh family.",
+    directions: "Directions",
+    questions: "Questions:",
+    contact: 'Questions about this directory: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · Call <a href="tel:211">211</a> for local help.',
+    analyticsNote: "This site uses privacy-friendly, cookieless analytics to understand which data is most used.",
+    top: "Back to top",
+    feedback: "Share feedback",
+  },
+  es: {
+    skip: "Ir a las comidas de Navidad",
+    brand: "Directorio de Asistencia Alimentaria del Condado de Orange",
+    pageTitle: "Comidas de Navidad",
+    language: "Idioma",
+    lowBw: "Pocos datos",
+    backDirectory: "Volver al directorio",
+    heroTitle: "Encuentre comidas de Navidad en el Condado de Orange",
+    heroLead: "Comidas festivas de distintas organizaciones, ordenadas por fecha. Cada sección tiene su propia fecha, horario y reglas.",
+    nhtDate: "Viernes, 25 de diciembre de 2026",
+    nhtTime: "2:00 p.m. a 6:00 p.m.",
+    free: "Gratis",
+    nhtLede: "Comida festiva comunitaria gratis. Únase con su familia de Newburgh para disfrutar de una deliciosa comida festiva.",
+    directions: "Cómo llegar",
+    questions: "Preguntas:",
+    contact: 'Preguntas sobre este directorio: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · Llame al <a href="tel:211">211</a> para ayuda local.',
+    analyticsNote: "Este sitio usa análisis sin cookies que respetan su privacidad para entender qué información se usa más.",
+    top: "Volver arriba",
+    feedback: "Enviar comentarios",
+  },
+  yi: {
+    skip: "שפּרינגען צו ניטל־מאָלצײַטן",
+    brand: "אָראַנדזש קאַונטי שפּײַז־הילף פֿאַרצײכעניש",
+    pageTitle: "יום־טובֿ מאָלצײַטן",
+    language: "שפּראַך",
+    lowBw: "ווייניק דאַטן",
+    backDirectory: "צוריק צום פֿאַרצײכעניש",
+    heroTitle: "געפֿינט יום־טובֿ מאָלצײַטן אין אָראַנדזש קאַונטי",
+    heroLead: "יום־טובֿ מאָלצײַטן פֿון פֿאַרשידענע אָרגאַניזאַציעס, אײַנגעאָרדנט לויט דאַטע. יעדער אָפּטײל האָט זײַן אײגענע דאַטע, צײַט און כללים.",
+    nhtDate: "פֿרײַטיק, 25סטן דעצעמבער 2026",
+    nhtTime: "2:00 נ״מ ביז 6:00 נ״מ",
+    free: "אומזיסט",
+    nhtLede: "אומזיסטע יום־טובֿ קהילה־מאָלצײַט. קומט און פֿאַרברענגט צײַט מיט אײַער ניובורג משפּחה.",
+    directions: "וועג־ווײַזונג",
+    questions: "פֿראַגעס:",
+    contact: 'פֿראַגעס וועגן דעם פֿאַרצײכעניש: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · רופֿט <a href="tel:211">211</a> פֿאַר אָרטיקער הילף.',
+    analyticsNote: "דאָס זײַטל ניצט פּריוואַטקײט־פֿרײַנדלעכע אַנאַליטיקס אָן קוקיס צו פֿאַרשטײן וועלכע דאַטן ווערן מערסטנס געניצט.",
+    top: "צוריק צום אָנהײב",
+    feedback: "טײלט אָפּרוף",
+  },
+  zh: {
+    skip: "跳至圣诞餐点",
+    brand: "奥兰治县食品援助名录",
+    pageTitle: "圣诞餐点",
+    language: "语言",
+    lowBw: "省流量",
+    backDirectory: "返回名录",
+    heroTitle: "查找奥兰治县圣诞餐点",
+    heroLead: "来自不同机构的节日餐点，按日期排列。每个项目都有各自的日期、时间和规定。",
+    nhtDate: "2026年12月25日（星期五）",
+    nhtTime: "下午 2:00 至 6:00",
+    free: "免费",
+    nhtLede: "免费节日社区聚餐。欢迎与您的纽堡大家庭共度时光。",
+    directions: "路线导航",
+    questions: "咨询：",
+    contact: '关于本名录的问题：<a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · 拨打 <a href="tel:211">211</a> 获取本地帮助。',
+    analyticsNote: "本网站使用保护隐私、无 Cookie 的统计工具，以了解哪些信息最常被使用。",
+    top: "返回顶部",
+    feedback: "提供反馈",
+  },
+  ht: {
+    skip: "Ale nan repa Nwèl yo",
+    brand: "Repètwa Èd Alimantè Konte Orange",
+    pageTitle: "Repa Nwèl",
+    language: "Lang",
+    lowBw: "Ti done",
+    backDirectory: "Retounen nan repètwa a",
+    heroTitle: "Jwenn Repa Nwèl nan Konte Orange",
+    heroLead: "Repa fèt ki soti nan plizyè òganizasyon, òganize pa dat. Chak seksyon gen pwòp dat, lè, ak règ pa li.",
+    nhtDate: "Vandredi 25 desanm 2026",
+    nhtTime: "2:00 p.m. rive 6:00 p.m.",
+    free: "Gratis",
+    nhtLede: "Repa kominotè pou fèt gratis. Vin pase tan ak fanmi Newburgh ou.",
+    directions: "Direksyon",
+    questions: "Kesyon:",
+    contact: 'Kesyon sou repètwa sa a: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · Rele <a href="tel:211">211</a> pou èd lokal.',
+    analyticsNote: "Sit sa a itilize estatistik san bonbon ki respekte vi prive pou konprann ki enfòmasyon moun plis itilize.",
+    top: "Retounen anlè",
+    feedback: "Pataje kòmantè",
+  },
+  ar: {
+    skip: "الانتقال إلى وجبات عيد الميلاد",
+    brand: "دليل المساعدة الغذائية لمقاطعة أورانج",
+    pageTitle: "وجبات عيد الميلاد",
+    language: "اللغة",
+    lowBw: "بيانات قليلة",
+    backDirectory: "العودة إلى الدليل",
+    heroTitle: "ابحث عن وجبات عيد الميلاد في مقاطعة أورانج",
+    heroLead: "وجبات الأعياد من منظمات مختلفة، مرتبة حسب التاريخ. لكل قسم تاريخه ووقته وقواعده الخاصة.",
+    nhtDate: "الجمعة، 25 ديسمبر 2026",
+    nhtTime: "2:00 مساءً إلى 6:00 مساءً",
+    free: "مجاني",
+    nhtLede: "وجبة مجتمعية مجانية للعيد. تعال واقضِ وقتًا مع عائلتك في نيوبورغ.",
+    directions: "الاتجاهات",
+    questions: "للاستفسار:",
+    contact: 'أسئلة حول هذا الدليل: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · اتصل على <a href="tel:211">211</a> للمساعدة المحلية.',
+    analyticsNote: "يستخدم هذا الموقع تحليلات تحترم الخصوصية وبدون ملفات تعريف ارتباط لفهم البيانات الأكثر استخدامًا.",
+    top: "العودة للأعلى",
+    feedback: "شارك بملاحظاتك",
+  },
+  he: {
+    skip: "דלג לארוחות חג המולד",
+    brand: "מדריך הסיוע במזון של מחוז אורנג׳",
+    pageTitle: "ארוחות חג המולד",
+    language: "שפה",
+    lowBw: "נתונים מופחתים",
+    backDirectory: "חזרה למדריך",
+    heroTitle: "מצאו ארוחות חג המולד במחוז אורנג׳",
+    heroLead: "ארוחות חג מארגונים שונים, מסודרות לפי תאריך. לכל סעיף יש תאריך, שעות וכללים משלו.",
+    nhtDate: "יום שישי, 25 בדצמבר 2026",
+    nhtTime: "14:00 עד 18:00",
+    free: "חינם",
+    nhtLede: "ארוחת חג קהילתית חינם. בואו לבלות עם המשפחה שלכם בניובורג.",
+    directions: "הוראות הגעה",
+    questions: "שאלות:",
+    contact: 'שאלות על מדריך זה: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · חייגו <a href="tel:211">211</a> לעזרה מקומית.',
+    analyticsNote: "אתר זה משתמש בניתוח נתונים ידידותי לפרטיות ללא עוגיות כדי להבין אילו נתונים משמשים ביותר.",
+    top: "חזרה למעלה",
+    feedback: "שליחת משוב",
+  },
+  ru: {
+    skip: "Перейти к рождественским обедам",
+    brand: "Справочник продовольственной помощи округа Ориндж",
+    pageTitle: "Рождественские обеды",
+    language: "Язык",
+    lowBw: "Экономия трафика",
+    backDirectory: "Назад к справочнику",
+    heroTitle: "Рождественские обеды в округе Ориндж",
+    heroLead: "Праздничные обеды от разных организаций, отсортированные по дате. У каждого раздела своя дата, время и правила.",
+    nhtDate: "Пятница, 25 декабря 2026 г.",
+    nhtTime: "с 14:00 до 18:00",
+    free: "Бесплатно",
+    nhtLede: "Бесплатный праздничный общественный обед. Приходите провести время с вашей семьёй Ньюбурга.",
+    directions: "Маршрут",
+    questions: "Вопросы:",
+    contact: 'Вопросы об этом справочнике: <a href="mailto:Moakes@orangecountyny.gov">Meg Oakes, Moakes@orangecountyny.gov</a> · Позвоните <a href="tel:211">211</a> для местной помощи.',
+    analyticsNote: "Этот сайт использует аналитику без файлов cookie для понимания того, какие данные наиболее востребованы.",
+    top: "Наверх",
+    feedback: "Оставить отзыв",
+  },
+};
+
+const params = new URLSearchParams(location.search);
+let currentLang = params.get("lang") || localStorage.getItem(LANG_KEY) || "en";
+if (!I18N[currentLang]) currentLang = "en";
+let lowBw = params.get("bw") === "1" || localStorage.getItem(BW_KEY) === "1";
+
+function syncLinks() {
+  const q = new URLSearchParams();
+  if (currentLang !== "en") q.set("lang", currentLang);
+  if (lowBw) q.set("bw", "1");
+  const qs = q.toString() ? "?" + q.toString() : "";
+  document.querySelectorAll("[data-keep-query]").forEach((a) => {
+    a.href = a.getAttribute("href").split("?")[0] + qs;
+  });
+}
+
+function applyLang(lang) {
+  currentLang = I18N[lang] ? lang : "en";
+  localStorage.setItem(LANG_KEY, currentLang);
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = RTL.has(currentLang) ? "rtl" : "ltr";
+  const dict = I18N[currentLang];
+  document.title = dict.pageTitle + " · " + dict.brand;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] != null) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key] != null) el.innerHTML = dict[key];
+  });
+  const sel = document.getElementById("lang-select");
+  if (sel) sel.value = currentLang;
+  syncLinks();
+}
+
+function applyBw(on) {
+  lowBw = !!on;
+  localStorage.setItem(BW_KEY, lowBw ? "1" : "0");
+  document.body.classList.toggle("low-bw", lowBw);
+  const btn = document.getElementById("low-bw");
+  if (btn) btn.setAttribute("aria-pressed", lowBw ? "true" : "false");
+  syncLinks();
+}
+
+applyLang(currentLang);
+applyBw(lowBw);
+
+document.getElementById("lang-select").addEventListener("change", (e) => applyLang(e.target.value));
+document.getElementById("low-bw").addEventListener("click", () => applyBw(!lowBw));
+
+function trackEvent(event, properties) {
+  try {
+    if (window.posthog && typeof window.posthog.capture === "function") {
+      window.posthog.capture(event, properties);
+    }
+  } catch (err) {}
+  try {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", event, properties || {});
+    }
+  } catch (err) {}
+}
+
+function slugify(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "unknown";
+}
+
+function christmasLocationFrom(el) {
+  const card = el.closest(".loc-card");
+  const section = el.closest(".category");
+  const nameEl = card ? card.querySelector("h3") : (section && section.querySelector("h2"));
+  const townEl = card ? card.querySelector(".town") : null;
+  const name = (nameEl && nameEl.textContent.trim()) || "";
+  const town = (townEl && townEl.textContent.trim()) || "";
+  const sectionId = (section && section.id) || "christmas";
+  return {
+    id: sectionId + (name ? "-" + slugify(name) : ""),
+    name: name,
+    town: town,
+  };
+}
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  if (!a) return;
+  const href = a.getAttribute("href") || "";
+  let action = null;
+  if (href.indexOf("tel:") === 0) action = "call";
+  else if (a.classList.contains("dir") || /maps\.google|google\.com\/maps/i.test(href)) action = "directions";
+  else if (a.classList.contains("more-info") || (a.target === "_blank" && /^https?:/i.test(href) && !/maps\.google|google\.com\/maps/i.test(href) && href.indexOf("mailto:") !== 0)) {
+    if (a.closest(".loc-card,.category")) action = "website";
+  }
+  if (!action) return;
+  // Skip global footer 211 / mailto unless tied to a location section contact.
+  if (!a.closest(".loc-card,.category,.contacts")) return;
+  if (a.closest("footer") && !a.closest(".category")) return;
+  const loc = christmasLocationFrom(a);
+  trackEvent("location_action", {
+    location_id: loc.id,
+    location_name: loc.name,
+    location_town: loc.town,
+    action: action,
+    source: "christmas",
+  });
+});
+</script>
+</body>
+</html>

@@ -4,3 +4,4 @@
 *.tgz
 build/
 build/._*
+__pycache__/
